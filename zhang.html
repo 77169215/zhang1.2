@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>祝福弹窗</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+        .blessing-window {
+            position: fixed;
+            width: 330px;
+            height: 80px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* 分开文案和关闭按钮 */
+            padding: 0 20px; /* 左右留白 */
+            box-sizing: border-box; /* 避免padding撑大弹窗 */
+            font-family: "幼圆", sans-serif;
+            font-size: 20px;
+            z-index: 1000;
+        }
+        /* 关闭按钮样式 */
+        .close-btn {
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+            user-select: none; /* 禁止选中文字 */
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .close-btn:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        function getColor() {
+            const r = Math.floor(Math.random() * 126) + 100;
+            const g = Math.floor(Math.random() * 126) + 100;
+            const b = Math.floor(Math.random() * 126) + 100;
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        function getPosition() {
+            const screenW = window.innerWidth;
+            const screenH = window.innerHeight;
+            const x = Math.floor(Math.random() * (screenW - 330));
+            const y = Math.floor(Math.random() * (screenH - 80));
+            return { x, y };
+        }
+
+        const blessings = [
+            "一起玩燕云",
+            "来打本",
+            "我喜欢你！！",
+            "黑工中",
+            "跟我开房嘛",
+            "偷偷视奸你",
+            "我受你一靠子"
+        ];
+
+        function createWindow() {
+            const win = document.createElement("div");
+            win.className = "blessing-window";
+            
+            const color = getColor();
+            win.style.backgroundColor = color;
+            const pos = getPosition();
+            win.style.left = `${pos.x}px`;
+            win.style.top = `${pos.y}px`;
+
+            // 祝福文案元素
+            const textEl = document.createElement("span");
+            textEl.textContent = blessings[Math.floor(Math.random() * blessings.length)];
+            win.appendChild(textEl);
+
+            // 关闭按钮元素
+            const closeBtn = document.createElement("span");
+            closeBtn.className = "close-btn";
+            closeBtn.textContent = "×";
+            // 点击按钮关闭当前弹窗
+            closeBtn.onclick = () => {
+                document.body.removeChild(win);
+            };
+            win.appendChild(closeBtn);
+            
+            document.body.appendChild(win);
+            
+            // 15秒自动关闭（若手动关闭则不触发）
+            setTimeout(() => {
+                if (document.body.contains(win)) {
+                    document.body.removeChild(win);
+                }
+            }, 15000);
+        }
+
+        let count = 0;
+        const interval = setInterval(() => {
+            createWindow();
+            count++;
+            if (count >= 120) clearInterval(interval);
+        }, 10);
+    </script>
+</body>
+</html>
